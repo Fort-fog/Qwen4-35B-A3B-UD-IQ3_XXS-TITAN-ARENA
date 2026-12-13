@@ -45,7 +45,6 @@ A separate graphical display was also used during development. The published gam
 | Bash | 345 |
 | Vision | 53 |
 | Chrome MCP invocations within Bash | 14 |
-| Context-window rotations | 6 |
 | Operator messages in journal | 17 |
 | Local development Git commits | 13 |
 
