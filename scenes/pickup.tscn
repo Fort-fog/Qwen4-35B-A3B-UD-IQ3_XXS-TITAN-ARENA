@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="scr_pick"]
+
+[sub_resource type="SphereShape3D" id="pcol"]
+radius = 1.1
+
+[node name="Pickup" type="Area3D"]
+collision_mask = 4
+script = ExtResource("scr_pick")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Core" type="CSGSphere3D" parent="Visual"]
+radius = 0.42
+rings = 16
+radial_segments = 24
+smooth = true
+
+[node name="Shell" type="CSGSphere3D" parent="Visual"]
+radius = 0.56
+rings = 12
+radial_segments = 20
+smooth = true
+
+[node name="Ring" type="CSGCylinder3D" parent="Visual"]
+radius = 0.62
+height = 0.06
+sides = 48
+smooth = true
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+font_size = 40
+outline_size = 6
+billboard_mode = 2
+no_depth_test = true
+text = "РЕСУРС"
+
+[node name="Light" type="OmniLight3D" parent="Visual"]
+light_color = Color(0.4, 1.0, 0.6, 1)
+light_energy = 14.0
+omni_range = 7.0
+
+[node name="Col" type="CollisionShape3D" parent="."]
+shape = SubResource("pcol")

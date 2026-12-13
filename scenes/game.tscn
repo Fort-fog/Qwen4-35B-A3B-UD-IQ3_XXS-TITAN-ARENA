@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="scr_game"]
+[ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="sc_arena"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="sc_player"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("scr_game")
+
+[node name="Arena" parent="." instance=ExtResource("sc_arena")]
+
+[node name="Player" parent="." instance=ExtResource("sc_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 16)

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://0it6vjqlgdxj"]
+
+[ext_resource type="Script" uid="uid://dmmwvkylcm7xi" path="res://scripts/menu.gd" id="scr_menu"]
+[ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="sc_arena"]
+
+[node name="Menu" type="Node3D" unique_id=746315621]
+script = ExtResource("scr_menu")
+
+[node name="Arena" parent="." unique_id=527356743 instance=ExtResource("sc_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02286148, -0.3200264, 0.21170425)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1675977846]
+far = 900.0
+
+[node name="MenuUI" type="CanvasLayer" parent="." unique_id=149391719]
+
+[node name="Title" type="Label" parent="MenuUI" unique_id=394493701]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -170.0
+offset_right = 360.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 62
+text = "TITAN ARENA"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="MenuUI" unique_id=46324171]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -76.0
+offset_right = 360.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "ФУТУРИСТИЧЕСКАЯ АРЕНА"
+horizontal_alignment = 1
+
+[node name="BtnPlay" type="Button" parent="MenuUI" unique_id=987057226]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -16.0
+offset_right = 190.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "НАЧАТЬ БОЙ"
+
+[node name="BtnQuit" type="Button" parent="MenuUI" unique_id=205788485]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = 52.0
+offset_right = 190.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "ВЫХОД"

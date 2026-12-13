@@ -1,0 +1,375 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui.gd" id="scr_ui"]
+[ext_resource type="Script" path="res://scripts/crosshair.gd" id="scr_cross"]
+
+[node name="UI" type="CanvasLayer"]
+process_mode = 2
+script = ExtResource("scr_ui")
+
+[node name="HUD" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Flash" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.1, 0.1, 0)
+
+[node name="Cross" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("scr_cross")
+
+[node name="BottomLeft" type="Control" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -180.0
+offset_right = 340.0
+offset_bottom = -24.0
+
+[node name="HpText" type="Label" parent="HUD/BottomLeft"]
+offset_right = 316.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.35, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 30
+text = "100"
+
+[node name="HpBarBg" type="ColorRect" parent="HUD/BottomLeft"]
+offset_top = 44.0
+offset_right = 316.0
+offset_bottom = 60.0
+color = Color(0.02, 0.05, 0.04, 0.85)
+
+[node name="HpBarFill" type="ColorRect" parent="HUD/BottomLeft/HpBarBg"]
+offset_right = 316.0
+offset_bottom = 16.0
+color = Color(0.3, 1, 0.45, 1)
+
+[node name="ArText" type="Label" parent="HUD/BottomLeft"]
+offset_top = 66.0
+offset_right = 316.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.3, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="ArBarBg" type="ColorRect" parent="HUD/BottomLeft"]
+offset_top = 110.0
+offset_right = 316.0
+offset_bottom = 126.0
+color = Color(0.02, 0.04, 0.06, 0.85)
+
+[node name="ArBarFill" type="ColorRect" parent="HUD/BottomLeft/ArBarBg"]
+offset_right = 0.0
+offset_bottom = 16.0
+color = Color(0.3, 0.7, 1, 1)
+
+[node name="BottomRight" type="Control" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = -24.0
+
+[node name="AmmoHint" type="Label" parent="HUD/BottomRight"]
+offset_left = 0.0
+offset_right = 216.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.5, 0.8, 0.9, 0.8)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+text = "ЭНЕРГОЯЧЕЙКИ"
+
+[node name="AmmoText" type="Label" parent="HUD/BottomRight"]
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 216.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 2
+text = "60"
+
+[node name="TopCenter" type="Control" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 130.0
+grow_horizontal = 2
+
+[node name="WaveText" type="Label" parent="HUD/TopCenter"]
+offset_right = 360.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = "ВОЛНА 1 / 5"
+
+[node name="EnemiesText" type="Label" parent="HUD/TopCenter"]
+offset_top = 40.0
+offset_right = 360.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 0.4, 0.8, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+text = "ВРАГИ: 0"
+
+[node name="LivesText" type="Label" parent="HUD/TopCenter"]
+offset_top = 72.0
+offset_right = 360.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "ЖИЗНИ: 3"
+
+[node name="MenuPanel" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="HUD/MenuPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.02, 0.05, 0.75)
+
+[node name="MenuBox" type="VBoxContainer" parent="HUD/MenuPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -160.0
+offset_right = 190.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/MenuPanel/MenuBox"]
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+text = "TITAN ARENA"
+
+[node name="BtnPlay" type="Button" parent="HUD/MenuPanel/MenuBox"]
+custom_minimum_size = Vector2(380, 54)
+theme_override_font_sizes/font_size = 22
+text = "НАЧАТЬ БОЙ"
+
+[node name="BtnSettings" type="Button" parent="HUD/MenuPanel/MenuBox"]
+custom_minimum_size = Vector2(380, 54)
+theme_override_font_sizes/font_size = 22
+text = "НАСТРОЙКИ"
+
+[node name="BtnQuit" type="Button" parent="HUD/MenuPanel/MenuBox"]
+custom_minimum_size = Vector2(380, 54)
+theme_override_font_sizes/font_size = 22
+text = "ВЫХОД"
+
+[node name="SettingsPanel" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim2" type="ColorRect" parent="HUD/SettingsPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.02, 0.05, 0.85)
+
+[node name="SettingsBox" type="VBoxContainer" parent="HUD/SettingsPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -190.0
+offset_right = 200.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SetTitle" type="Label" parent="HUD/SettingsPanel/SettingsBox"]
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+text = "НАСТРОЙКИ"
+
+[node name="SensLabel" type="Label" parent="HUD/SettingsPanel/SettingsBox"]
+theme_override_font_sizes/font_size = 18
+text = "Чувствительность мыши"
+
+[node name="SensSlider" type="HSlider" parent="HUD/SettingsPanel/SettingsBox"]
+custom_minimum_size = Vector2(400, 24)
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="VolLabel" type="Label" parent="HUD/SettingsPanel/SettingsBox"]
+theme_override_font_sizes/font_size = 18
+text = "Громкость"
+
+[node name="VolSlider" type="HSlider" parent="HUD/SettingsPanel/SettingsBox"]
+custom_minimum_size = Vector2(400, 24)
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="QualLabel" type="Label" parent="HUD/SettingsPanel/SettingsBox"]
+theme_override_font_sizes/font_size = 18
+text = "Качество графики"
+
+[node name="QualityBtn" type="OptionButton" parent="HUD/SettingsPanel/SettingsBox"]
+custom_minimum_size = Vector2(400, 40)
+
+[node name="BackBtn" type="Button" parent="HUD/SettingsPanel/SettingsBox"]
+custom_minimum_size = Vector2(400, 48)
+theme_override_font_sizes/font_size = 20
+text = "НАЗАД"
+
+[node name="PausePanel" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim3" type="ColorRect" parent="HUD/PausePanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.02, 0.05, 0.6)
+
+[node name="PauseBox" type="VBoxContainer" parent="HUD/PausePanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -170.0
+offset_right = 190.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="HUD/PausePanel/PauseBox"]
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+text = "ПАУЗА"
+
+[node name="BtnResume" type="Button" parent="HUD/PausePanel/PauseBox"]
+custom_minimum_size = Vector2(380, 52)
+theme_override_font_sizes/font_size = 21
+text = "ПРОДОЛЖИТЬ"
+
+[node name="BtnSettings2" type="Button" parent="HUD/PausePanel/PauseBox"]
+custom_minimum_size = Vector2(380, 52)
+theme_override_font_sizes/font_size = 21
+text = "НАСТРОЙКИ"
+
+[node name="BtnRestart" type="Button" parent="HUD/PausePanel/PauseBox"]
+custom_minimum_size = Vector2(380, 52)
+theme_override_font_sizes/font_size = 21
+text = "ЗАНОВО"
+
+[node name="BtnMenu" type="Button" parent="HUD/PausePanel/PauseBox"]
+custom_minimum_size = Vector2(380, 52)
+theme_override_font_sizes/font_size = 21
+text = "В ГЛАВНОЕ МЕНЮ"
+
+[node name="EndPanel" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim4" type="ColorRect" parent="HUD/EndPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.02, 0.05, 0.8)
+
+[node name="EndBox" type="VBoxContainer" parent="HUD/EndPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -150.0
+offset_right = 220.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="EndTitle" type="Label" parent="HUD/EndPanel/EndBox"]
+theme_override_font_sizes/font_size = 52
+horizontal_alignment = 1
+text = "ПОБЕДА"
+
+[node name="EndStats" type="Label" parent="HUD/EndPanel/EndBox"]
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "статистика"
+
+[node name="BtnRestart2" type="Button" parent="HUD/EndPanel/EndBox"]
+custom_minimum_size = Vector2(440, 54)
+theme_override_font_sizes/font_size = 22
+text = "ЗАНОВО"
+
+[node name="BtnMenu2" type="Button" parent="HUD/EndPanel/EndBox"]
+custom_minimum_size = Vector2(440, 54)
+theme_override_font_sizes/font_size = 22
+text = "В ГЛАВНОЕ МЕНЮ"

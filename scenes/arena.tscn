@@ -1,0 +1,1817 @@
+[gd_scene load_steps=149 format=3]
+
+[ext_resource type="Texture2D" path="res://textures/floor_core.png" id="ext_0"]
+[ext_resource type="Texture2D" path="res://textures/circuit_panel.png" id="ext_1"]
+[ext_resource type="Texture2D" path="res://textures/beam_fade.png" id="ext_2"]
+[ext_resource type="Texture2D" path="res://textures/radial_fade.png" id="ext_3"]
+[ext_resource type="Texture2D" path="res://textures/stars.png" id="ext_4"]
+[ext_resource type="Texture2D" path="res://textures/hex_plate.png" id="ext_5"]
+[ext_resource type="Shader" path="res://shaders/portal.gdshader" id="ext_6"]
+[ext_resource type="Shader" path="res://shaders/holo_grid.gdshader" id="ext_7"]
+[ext_resource type="Script" path="res://scripts/arena_anim.gd" id="ext_8"]
+
+[sub_resource type="StandardMaterial3D" id="mat_hull"]
+albedo_color = Color(0.055, 0.065, 0.095, 1)
+metallic = 0.85
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="mat_panel"]
+albedo_color = Color(0.11, 0.12, 0.16, 1)
+metallic = 0.75
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.35, 0.85, 1, 1)
+emission_energy_multiplier = 0.35
+albedo_texture = ExtResource("ext_1")
+emission_texture = ExtResource("ext_1")
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.08, 0.09, 0.13, 1)
+metallic = 0.6
+roughness = 0.38
+emission_enabled = true
+emission = Color(0.4, 0.9, 1, 1)
+emission_energy_multiplier = 0.55
+albedo_texture = ExtResource("ext_0")
+emission_texture = ExtResource("ext_0")
+
+[sub_resource type="StandardMaterial3D" id="mat_hex"]
+albedo_color = Color(0.1, 0.11, 0.15, 1)
+metallic = 0.7
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.3, 0.8, 1, 1)
+emission_energy_multiplier = 0.3
+albedo_texture = ExtResource("ext_5")
+emission_texture = ExtResource("ext_5")
+
+[sub_resource type="StandardMaterial3D" id="mat_cyan"]
+albedo_color = Color(0.01, 0.03, 0.04, 1)
+metallic = 0.2
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.15, 0.95, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="StandardMaterial3D" id="mat_mag"]
+albedo_color = Color(0.03, 0.01, 0.03, 1)
+metallic = 0.2
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.15, 0.85, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_amber"]
+albedo_color = Color(0.04, 0.02, 0.005, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.15, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="StandardMaterial3D" id="mat_trim"]
+albedo_color = Color(0.02, 0.04, 0.05, 1)
+emission_enabled = true
+emission = Color(0.2, 0.7, 0.9, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_beam_cyan"]
+albedo_color = Color(0.3, 0.9, 1, 0.35)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.2, 0.85, 1, 1)
+emission_energy_multiplier = 0.55
+albedo_texture = ExtResource("ext_2")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_beam_mag"]
+albedo_color = Color(1, 0.35, 0.85, 0.3)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.9, 0.25, 0.8, 1)
+emission_energy_multiplier = 1.5
+albedo_texture = ExtResource("ext_2")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_glow_under"]
+albedo_color = Color(1, 0.25, 0.8, 0.35)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.8, 0.2, 0.7, 1)
+emission_energy_multiplier = 0.8
+albedo_texture = ExtResource("ext_3")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_star"]
+albedo_color = Color(1, 1, 1, 1)
+shading_mode = 0
+albedo_texture = ExtResource("ext_4")
+cull_mode = 1
+disable_fog = true
+
+[sub_resource type="StandardMaterial3D" id="mat_p_cyan"]
+albedo_color = Color(0.4, 0.95, 1, 0.85)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.3, 0.9, 1, 1)
+emission_energy_multiplier = 2.2
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_p_mag"]
+albedo_color = Color(1, 0.4, 0.75, 0.8)
+shading_mode = 0
+emission_enabled = true
+emission = Color(1, 0.3, 0.7, 1)
+emission_energy_multiplier = 2
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+
+[sub_resource type="ShaderMaterial" id="mat_portal"]
+shader = ExtResource("ext_6")
+
+[sub_resource type="ShaderMaterial" id="mat_grid"]
+shader = ExtResource("ext_7")
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.015, 0.02, 0.05, 1)
+sky_horizon_color = Color(0.1, 0.065, 0.17, 1)
+ground_bottom_color = Color(0.008, 0.01, 0.025, 1)
+ground_horizon_color = Color(0.07, 0.05, 0.12, 1)
+sun_energy = 0.0
+
+[sub_resource type="Sky" id="sky_main"]
+material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env_main"]
+background_mode = 2
+sky = SubResource("sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.13, 0.16, 0.28, 1)
+ambient_light_energy = 0.7
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 0.9
+glow_enabled = true
+glow_strength = 0.35
+glow_mix = 0.03
+glow_bloom = 0.0
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.03, 0.045, 0.09, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.15
+fog_depth_begin = 60.0
+fog_depth_end = 340.0
+fog_depth_curve = 1.0
+fog_sky_affect = 1.0
+
+[sub_resource type="SphereMesh" id="sph_0"]
+radius = 380
+height = 760
+rings = 24
+
+[sub_resource type="CylinderMesh" id="cyl_1"]
+top_radius = 7.2
+bottom_radius = 8.6
+height = 1.4
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderShape3D" id="sub_21"]
+radius = 8.6
+height = 1.4
+
+[sub_resource type="CylinderMesh" id="cyl_2"]
+top_radius = 5.9
+bottom_radius = 5.9
+height = 0.4
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_3"]
+inner_radius = 8.8
+outer_radius = 9.6
+rings = 64
+ring_segments = 32
+
+[sub_resource type="CylinderMesh" id="cyl_4"]
+top_radius = 1.5
+bottom_radius = 1.5
+height = 95
+radial_segments = 24
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_5"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 95
+radial_segments = 16
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_6"]
+inner_radius = 9.5
+outer_radius = 10.4
+rings = 96
+ring_segments = 24
+
+[sub_resource type="TorusMesh" id="tor_7"]
+inner_radius = 14
+outer_radius = 14.6
+rings = 96
+ring_segments = 24
+
+[sub_resource type="TorusMesh" id="tor_8"]
+inner_radius = 18.5
+outer_radius = 19
+rings = 96
+ring_segments = 24
+
+[sub_resource type="CylinderMesh" id="cyl_9"]
+top_radius = 31
+bottom_radius = 33.5
+height = 3.4
+radial_segments = 96
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_10"]
+inner_radius = 30.3
+outer_radius = 31.4
+rings = 128
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_11"]
+top_radius = 25
+bottom_radius = 25.6
+height = 0.6
+radial_segments = 96
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_12"]
+top_radius = 24.4
+bottom_radius = 24.4
+height = 0.14
+radial_segments = 96
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_13"]
+inner_radius = 16.6
+outer_radius = 17.1
+rings = 128
+ring_segments = 16
+
+[sub_resource type="TorusMesh" id="tor_14"]
+inner_radius = 21.4
+outer_radius = 21.9
+rings = 128
+ring_segments = 16
+
+[sub_resource type="TorusMesh" id="tor_15"]
+inner_radius = 23.9
+outer_radius = 24.7
+rings = 128
+ring_segments = 16
+
+[sub_resource type="CylinderShape3D" id="sub_36"]
+radius = 33.5
+height = 3.4
+
+[sub_resource type="CylinderShape3D" id="sub_37"]
+radius = 25.0
+height = 1.0
+
+[sub_resource type="PlaneMesh" id="pln_16"]
+size = Vector2(35, 35)
+orientation = 1
+
+[sub_resource type="PlaneMesh" id="pln_17"]
+size = Vector2(80, 80)
+orientation = 1
+
+[sub_resource type="BoxMesh" id="box_18"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxMesh" id="box_19"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxMesh" id="box_20"]
+size = Vector3(0.16, 16.5, 0.5)
+
+[sub_resource type="BoxMesh" id="box_21"]
+size = Vector3(0.5, 16.5, 0.16)
+
+[sub_resource type="BoxMesh" id="box_22"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxMesh" id="box_23"]
+size = Vector3(3.7, 0.22, 3.7)
+
+[sub_resource type="BoxShape3D" id="sub_46"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_47"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_48"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="CylinderMesh" id="cyl_24"]
+top_radius = 0.12
+bottom_radius = 0.45
+height = 3.4
+radial_segments = 24
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="SphereMesh" id="sph_25"]
+radius = 0.4
+height = 0.8
+rings = 12
+
+[sub_resource type="BoxShape3D" id="sub_51"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_52"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_53"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxShape3D" id="sub_54"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_55"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_56"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxShape3D" id="sub_57"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_58"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_59"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxShape3D" id="sub_60"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_61"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_62"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxShape3D" id="sub_63"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_64"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_65"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxShape3D" id="sub_66"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_67"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_68"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxShape3D" id="sub_69"]
+size = Vector3(4.2, 1.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="sub_70"]
+size = Vector3(2.7, 19, 2.7)
+
+[sub_resource type="BoxShape3D" id="sub_71"]
+size = Vector3(3.6, 1.3, 3.6)
+
+[sub_resource type="BoxMesh" id="box_26"]
+size = Vector3(12.5, 0.7, 5.4)
+
+[sub_resource type="BoxShape3D" id="sub_73"]
+size = Vector3(12.5, 0.7, 5.4)
+
+[sub_resource type="BoxMesh" id="box_27"]
+size = Vector3(1.3, 6.5, 1.6)
+
+[sub_resource type="TorusMesh" id="tor_28"]
+inner_radius = 3.7
+outer_radius = 4.5
+rings = 96
+ring_segments = 24
+
+[sub_resource type="TorusMesh" id="tor_29"]
+inner_radius = 3.5
+outer_radius = 3.68
+rings = 96
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_30"]
+top_radius = 3.5
+bottom_radius = 3.5
+height = 0.06
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="BoxShape3D" id="sub_78"]
+size = Vector3(7.5, 9, 3)
+
+[sub_resource type="BoxShape3D" id="sub_79"]
+size = Vector3(12.5, 0.7, 5.4)
+
+[sub_resource type="BoxShape3D" id="sub_80"]
+size = Vector3(7.5, 9, 3)
+
+[sub_resource type="BoxMesh" id="box_31"]
+size = Vector3(5, 0.7, 2.6)
+
+[sub_resource type="BoxShape3D" id="sub_82"]
+size = Vector3(5, 0.7, 2.6)
+
+[sub_resource type="BoxMesh" id="box_32"]
+size = Vector3(0.7, 4.4, 0.9)
+
+[sub_resource type="TorusMesh" id="tor_33"]
+inner_radius = 2.4
+outer_radius = 2.9
+rings = 64
+ring_segments = 16
+
+[sub_resource type="TorusMesh" id="tor_34"]
+inner_radius = 2.25
+outer_radius = 2.38
+rings = 64
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="cyl_35"]
+top_radius = 2.25
+bottom_radius = 2.25
+height = 0.06
+radial_segments = 32
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="BoxShape3D" id="sub_87"]
+size = Vector3(4.6, 6, 2.2)
+
+[sub_resource type="BoxShape3D" id="sub_88"]
+size = Vector3(5, 0.7, 2.6)
+
+[sub_resource type="BoxShape3D" id="sub_89"]
+size = Vector3(4.6, 6, 2.2)
+
+[sub_resource type="CylinderMesh" id="cyl_36"]
+top_radius = 5
+bottom_radius = 5.35
+height = 1.1
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_37"]
+top_radius = 4.75
+bottom_radius = 4.75
+height = 0.16
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_38"]
+inner_radius = 4.6
+outer_radius = 5.15
+rings = 96
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_39"]
+top_radius = 2.25
+bottom_radius = 0.5
+height = 2.4
+radial_segments = 32
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="PlaneMesh" id="pln_40"]
+size = Vector2(12, 12)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="sub_95"]
+radius = 5.35
+height = 1.24
+
+[sub_resource type="CylinderMesh" id="cyl_41"]
+top_radius = 0.2
+bottom_radius = 0.26
+height = 1.8
+radial_segments = 16
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="SphereMesh" id="sph_42"]
+radius = 0.32
+height = 0.64
+rings = 12
+
+[sub_resource type="CylinderMesh" id="cyl_43"]
+top_radius = 1.4
+bottom_radius = 0.12
+height = 6.6
+radial_segments = 24
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_44"]
+top_radius = 6
+bottom_radius = 6.35
+height = 1.1
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_45"]
+top_radius = 5.75
+bottom_radius = 5.75
+height = 0.16
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_46"]
+inner_radius = 5.6
+outer_radius = 6.15
+rings = 96
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_47"]
+top_radius = 2.7
+bottom_radius = 0.5
+height = 2.4
+radial_segments = 32
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="PlaneMesh" id="pln_48"]
+size = Vector2(14.4, 14.4)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="sub_104"]
+radius = 6.35
+height = 1.24
+
+[sub_resource type="CylinderMesh" id="cyl_49"]
+top_radius = 4.5
+bottom_radius = 4.85
+height = 1.1
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_50"]
+top_radius = 4.25
+bottom_radius = 4.25
+height = 0.16
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_51"]
+inner_radius = 4.1
+outer_radius = 4.65
+rings = 96
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_52"]
+top_radius = 2.025
+bottom_radius = 0.5
+height = 2.4
+radial_segments = 32
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="PlaneMesh" id="pln_53"]
+size = Vector2(10.8, 10.8)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="sub_110"]
+radius = 4.85
+height = 1.24
+
+[sub_resource type="CylinderMesh" id="cyl_54"]
+top_radius = 5.5
+bottom_radius = 5.85
+height = 1.1
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_55"]
+top_radius = 5.25
+bottom_radius = 5.25
+height = 0.16
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_56"]
+inner_radius = 5.1
+outer_radius = 5.65
+rings = 96
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_57"]
+top_radius = 2.475
+bottom_radius = 0.5
+height = 2.4
+radial_segments = 32
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="PlaneMesh" id="pln_58"]
+size = Vector2(13.2, 13.2)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="sub_116"]
+radius = 5.85
+height = 1.24
+
+[sub_resource type="CylinderMesh" id="cyl_59"]
+top_radius = 7
+bottom_radius = 7.35
+height = 1.1
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_60"]
+top_radius = 6.75
+bottom_radius = 6.75
+height = 0.16
+radial_segments = 48
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="TorusMesh" id="tor_61"]
+inner_radius = 6.6
+outer_radius = 7.15
+rings = 96
+ring_segments = 16
+
+[sub_resource type="CylinderMesh" id="cyl_62"]
+top_radius = 3.15
+bottom_radius = 0.5
+height = 2.4
+radial_segments = 32
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="PlaneMesh" id="pln_63"]
+size = Vector2(16.8, 16.8)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="sub_122"]
+radius = 7.35
+height = 1.24
+
+[sub_resource type="TorusMesh" id="tor_64"]
+inner_radius = 6
+outer_radius = 6.18
+rings = 96
+ring_segments = 12
+
+[sub_resource type="BoxMesh" id="box_65"]
+size = Vector3(3, 0.35, 13.725746)
+
+[sub_resource type="BoxShape3D" id="sub_125"]
+size = Vector3(3, 0.35, 13.725746)
+
+[sub_resource type="BoxMesh" id="box_66"]
+size = Vector3(0.18, 0.4, 13.725746)
+
+[sub_resource type="BoxMesh" id="box_67"]
+size = Vector3(0.12, 1, 13.725746)
+
+[sub_resource type="BoxMesh" id="box_68"]
+size = Vector3(3, 0.35, 15.973106)
+
+[sub_resource type="BoxShape3D" id="sub_129"]
+size = Vector3(3, 0.35, 15.973106)
+
+[sub_resource type="BoxMesh" id="box_69"]
+size = Vector3(0.18, 0.4, 15.973106)
+
+[sub_resource type="BoxMesh" id="box_70"]
+size = Vector3(0.12, 1, 15.973106)
+
+[sub_resource type="CylinderMesh" id="cyl_71"]
+top_radius = 1
+bottom_radius = 1.3
+height = 0.7
+radial_segments = 24
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="CylinderMesh" id="cyl_72"]
+top_radius = 0.2
+bottom_radius = 0.26
+height = 4.2
+radial_segments = 16
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="SphereMesh" id="sph_73"]
+radius = 0.42
+height = 0.84
+rings = 12
+
+[sub_resource type="CylinderMesh" id="cyl_74"]
+top_radius = 1.5
+bottom_radius = 0.14
+height = 9
+radial_segments = 24
+cap_top = true
+cap_bottom = true
+
+[sub_resource type="SphereMesh" id="sph_75"]
+radius = 0.055
+height = 0.11
+rings = 8
+
+[sub_resource type="SphereMesh" id="sph_76"]
+radius = 0.07
+height = 0.14
+rings = 8
+
+[sub_resource type="SphereMesh" id="sph_77"]
+radius = 0.05
+height = 0.1
+rings = 8
+
+[node name="Arena" type="Node3D"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_main")
+[node name="StarSphere" type="MeshInstance3D" parent="."]
+mesh = SubResource("sph_0")
+material_override = SubResource("mat_star")
+cast_shadow = 0
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, 0.42625, -0.383798, 0, 0.669131, 0.743145, 0.573576, 0.608749, -0.54812, 0, 60, 0)
+light_color = Color(0.72, 0.8, 1, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_max_distance = 170.0
+[node name="ArenaCore" type="Node3D" parent="."]
+[node name="CoreBase" type="MeshInstance3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("cyl_1")
+material_override = SubResource("mat_hull")
+[node name="ColCoreBody" type="StaticBody3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+[node name="ColCore" type="CollisionShape3D" parent="ArenaCore/ColCoreBody"]
+shape = SubResource("sub_21")
+[node name="CoreDisc" type="MeshInstance3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("cyl_2")
+material_override = SubResource("mat_cyan")
+[node name="CoreRing" type="MeshInstance3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("tor_3")
+material_override = SubResource("mat_mag")
+[node name="CoreBeamOuter" type="MeshInstance3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 47.5, 0)
+mesh = SubResource("cyl_4")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="CoreBeamInner" type="MeshInstance3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 47.5, 0)
+mesh = SubResource("cyl_5")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="CoreLight" type="OmniLight3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+light_color = Color(0.3, 0.9, 1, 1)
+light_energy = 260.0
+omni_range = 95.0
+[node name="HaloRings" type="Node3D" parent="ArenaCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44, 0)
+spin_speed = 0.22
+bob_amplitude = 0.5
+bob_speed = 0.5
+pulse_min = 0.7
+pulse_max = 1.3
+pulse_speed = 1.1
+script = ExtResource("ext_8")
+[node name="HaloRingA" type="MeshInstance3D" parent="ArenaCore/HaloRings"]
+mesh = SubResource("tor_6")
+material_override = SubResource("mat_cyan")
+[node name="HaloRingB" type="MeshInstance3D" parent="ArenaCore/HaloRings"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, -0.309017, 0, 0.309017, 0.951057, 0, 0, 0)
+mesh = SubResource("tor_7")
+material_override = SubResource("mat_mag")
+[node name="HaloRingC" type="MeshInstance3D" parent="ArenaCore/HaloRings"]
+transform = Transform3D(0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("tor_8")
+material_override = SubResource("mat_cyan")
+[node name="HaloLight" type="OmniLight3D" parent="ArenaCore/HaloRings"]
+light_color = Color(1, 0.3, 0.9, 1)
+light_energy = 120.0
+omni_range = 70.0
+[node name="MainPlatform" type="Node3D" parent="."]
+[node name="Base" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+mesh = SubResource("cyl_9")
+material_override = SubResource("mat_hull")
+[node name="BaseTrim" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("tor_10")
+material_override = SubResource("mat_trim")
+[node name="FloorSide" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("cyl_11")
+material_override = SubResource("mat_hull")
+[node name="FloorTop" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0)
+mesh = SubResource("cyl_12")
+material_override = SubResource("mat_floor")
+[node name="FloorRingInner" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+mesh = SubResource("tor_13")
+material_override = SubResource("mat_cyan")
+[node name="FloorRingMid" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
+mesh = SubResource("tor_14")
+material_override = SubResource("mat_mag")
+[node name="EdgeRing" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("tor_15")
+material_override = SubResource("mat_cyan")
+[node name="ColBaseBody" type="StaticBody3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+[node name="ColBase" type="CollisionShape3D" parent="MainPlatform/ColBaseBody"]
+shape = SubResource("sub_36")
+[node name="ColFloorBody" type="StaticBody3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+[node name="ColFloor" type="CollisionShape3D" parent="MainPlatform/ColFloorBody"]
+shape = SubResource("sub_37")
+[node name="HoloGrid" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+mesh = SubResource("pln_16")
+material_override = SubResource("mat_grid")
+cast_shadow = 0
+[node name="UnderGlow" type="MeshInstance3D" parent="MainPlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+mesh = SubResource("pln_17")
+material_override = SubResource("mat_glow_under")
+cast_shadow = 0
+[node name="Columns" type="Node3D" parent="."]
+[node name="Column1" type="Node3D" parent="Columns"]
+transform = Transform3D(0.97437, 0, 0.224951, 0, 1, 0, -0.224951, 0, 0.97437, 6.411105, 0, 27.769547)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column1/ColPlinthBody"]
+shape = SubResource("sub_46")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column1/ColShaftBody"]
+shape = SubResource("sub_47")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column1/ColCapBody"]
+shape = SubResource("sub_48")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column2" type="Node3D" parent="Columns"]
+transform = Transform3D(0.529919, 0, 0.848048, 0, 1, 0, -0.848048, 0, 0.529919, 24.169371, 0, 15.102699)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column2/ColPlinthBody"]
+shape = SubResource("sub_51")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column2/ColShaftBody"]
+shape = SubResource("sub_52")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column2/ColCapBody"]
+shape = SubResource("sub_53")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column3" type="Node3D" parent="Columns"]
+transform = Transform3D(-0.224951, 0, 0.97437, 0, 1, 0, -0.97437, 0, -0.224951, 27.769547, 0, -6.411105)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column3/ColPlinthBody"]
+shape = SubResource("sub_54")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column3/ColShaftBody"]
+shape = SubResource("sub_55")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column3/ColCapBody"]
+shape = SubResource("sub_56")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column4" type="Node3D" parent="Columns"]
+transform = Transform3D(-0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, -0.848048, 15.102699, 0, -24.169371)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column4/ColPlinthBody"]
+shape = SubResource("sub_57")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column4/ColShaftBody"]
+shape = SubResource("sub_58")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column4/ColCapBody"]
+shape = SubResource("sub_59")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column5" type="Node3D" parent="Columns"]
+transform = Transform3D(-0.97437, 0, -0.224951, 0, 1, 0, 0.224951, 0, -0.97437, -6.411105, 0, -27.769547)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column5/ColPlinthBody"]
+shape = SubResource("sub_60")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column5/ColShaftBody"]
+shape = SubResource("sub_61")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column5/ColCapBody"]
+shape = SubResource("sub_62")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column6" type="Node3D" parent="Columns"]
+transform = Transform3D(-0.529919, 0, -0.848048, 0, 1, 0, 0.848048, 0, -0.529919, -24.169371, 0, -15.102699)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column6/ColPlinthBody"]
+shape = SubResource("sub_63")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column6/ColShaftBody"]
+shape = SubResource("sub_64")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column6/ColCapBody"]
+shape = SubResource("sub_65")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column7" type="Node3D" parent="Columns"]
+transform = Transform3D(0.224951, 0, -0.97437, 0, 1, 0, 0.97437, 0, 0.224951, -27.769547, 0, 6.411105)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column7/ColPlinthBody"]
+shape = SubResource("sub_66")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column7/ColShaftBody"]
+shape = SubResource("sub_67")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column7/ColCapBody"]
+shape = SubResource("sub_68")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Column8" type="Node3D" parent="Columns"]
+transform = Transform3D(0.848048, 0, -0.529919, 0, 1, 0, 0.529919, 0, 0.848048, -15.102699, 0, 24.169371)
+[node name="Plinth" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("box_18")
+material_override = SubResource("mat_hull")
+[node name="Shaft" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("box_19")
+material_override = SubResource("mat_panel")
+[node name="StripL" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 10.8, 0)
+mesh = SubResource("box_20")
+material_override = SubResource("mat_cyan")
+[node name="StripFront" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.8, -1.42)
+mesh = SubResource("box_21")
+material_override = SubResource("mat_cyan")
+[node name="Capital" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+mesh = SubResource("box_22")
+material_override = SubResource("mat_hull")
+[node name="CapGlow" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.4, 0)
+mesh = SubResource("box_23")
+material_override = SubResource("mat_mag")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Columns/Column8/ColPlinthBody"]
+shape = SubResource("sub_69")
+[node name="ColShaftBody" type="StaticBody3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+[node name="ColShaft" type="CollisionShape3D" parent="Columns/Column8/ColShaftBody"]
+shape = SubResource("sub_70")
+[node name="ColCapBody" type="StaticBody3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.15, 0)
+[node name="ColCap" type="CollisionShape3D" parent="Columns/Column8/ColCapBody"]
+shape = SubResource("sub_71")
+[node name="Spire" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5, 0)
+mesh = SubResource("cyl_24")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="Columns/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.4, 0)
+mesh = SubResource("sph_25")
+material_override = SubResource("mat_amber")
+[node name="Portals" type="Node3D" parent="."]
+[node name="Portal1" type="Node3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28.3)
+[node name="Plinth" type="MeshInstance3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1.1)
+mesh = SubResource("box_26")
+material_override = SubResource("mat_hull")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1.1)
+[node name="ColPlinth" type="CollisionShape3D" parent="Portals/Portal1/ColPlinthBody"]
+shape = SubResource("sub_73")
+[node name="PillarL" type="MeshInstance3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 3.25, 0)
+mesh = SubResource("box_27")
+material_override = SubResource("mat_panel")
+[node name="PillarR" type="MeshInstance3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 3.25, 0)
+mesh = SubResource("box_27")
+material_override = SubResource("mat_panel")
+[node name="Frame" type="MeshInstance3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5, 0)
+mesh = SubResource("tor_28")
+material_override = SubResource("mat_hull")
+[node name="FrameGlow" type="MeshInstance3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5, 0)
+mesh = SubResource("tor_29")
+material_override = SubResource("mat_cyan")
+[node name="Veil" type="MeshInstance3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5, 0)
+mesh = SubResource("cyl_30")
+material_override = SubResource("mat_portal")
+cast_shadow = 0
+[node name="PortalLight" type="OmniLight3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+light_color = Color(0.9, 0.3, 1, 1)
+light_energy = 55.0
+omni_range = 22.0
+[node name="PortalZone" type="Area3D" parent="Portals/Portal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+collision_mask = 4
+[node name="ZoneCol" type="CollisionShape3D" parent="Portals/Portal1/PortalZone"]
+shape = SubResource("sub_78")
+[node name="Portal2" type="Node3D" parent="Portals"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -28.3)
+[node name="Plinth" type="MeshInstance3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1.1)
+mesh = SubResource("box_26")
+material_override = SubResource("mat_hull")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1.1)
+[node name="ColPlinth" type="CollisionShape3D" parent="Portals/Portal2/ColPlinthBody"]
+shape = SubResource("sub_79")
+[node name="PillarL" type="MeshInstance3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 3.25, 0)
+mesh = SubResource("box_27")
+material_override = SubResource("mat_panel")
+[node name="PillarR" type="MeshInstance3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 3.25, 0)
+mesh = SubResource("box_27")
+material_override = SubResource("mat_panel")
+[node name="Frame" type="MeshInstance3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5, 0)
+mesh = SubResource("tor_28")
+material_override = SubResource("mat_hull")
+[node name="FrameGlow" type="MeshInstance3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5, 0)
+mesh = SubResource("tor_29")
+material_override = SubResource("mat_cyan")
+[node name="Veil" type="MeshInstance3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5, 0)
+mesh = SubResource("cyl_30")
+material_override = SubResource("mat_portal")
+cast_shadow = 0
+[node name="PortalLight" type="OmniLight3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+light_color = Color(0.9, 0.3, 1, 1)
+light_energy = 55.0
+omni_range = 22.0
+[node name="PortalZone" type="Area3D" parent="Portals/Portal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+collision_mask = 4
+[node name="ZoneCol" type="CollisionShape3D" parent="Portals/Portal2/PortalZone"]
+shape = SubResource("sub_80")
+[node name="Portal3" type="Node3D" parent="Portals"]
+transform = Transform3D(0.344585, 0, 0.938755, 0, 1, 0, -0.938755, 0, 0.344585, 38, 7.69, 14)
+[node name="Plinth" type="MeshInstance3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, 0)
+mesh = SubResource("box_31")
+material_override = SubResource("mat_hull")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Portals/Portal3/ColPlinthBody"]
+shape = SubResource("sub_82")
+[node name="PillarL" type="MeshInstance3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.2, 0)
+mesh = SubResource("box_32")
+material_override = SubResource("mat_panel")
+[node name="PillarR" type="MeshInstance3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.2, 0)
+mesh = SubResource("box_32")
+material_override = SubResource("mat_panel")
+[node name="Frame" type="MeshInstance3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.1, 0)
+mesh = SubResource("tor_33")
+material_override = SubResource("mat_hull")
+[node name="FrameGlow" type="MeshInstance3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.1, 0)
+mesh = SubResource("tor_34")
+material_override = SubResource("mat_cyan")
+[node name="Veil" type="MeshInstance3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.1, 0)
+mesh = SubResource("cyl_35")
+material_override = SubResource("mat_portal")
+cast_shadow = 0
+[node name="PortalLight" type="OmniLight3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+light_color = Color(0.9, 0.3, 1, 1)
+light_energy = 30.0
+omni_range = 14.0
+[node name="PortalZone" type="Area3D" parent="Portals/Portal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_mask = 4
+[node name="ZoneCol" type="CollisionShape3D" parent="Portals/Portal3/PortalZone"]
+shape = SubResource("sub_87")
+[node name="Portal4" type="Node3D" parent="Portals"]
+transform = Transform3D(0.731007, 0, -0.68237, 0, 1, 0, 0.68237, 0, 0.731007, -28, 11.19, 30)
+[node name="Plinth" type="MeshInstance3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, 0)
+mesh = SubResource("box_31")
+material_override = SubResource("mat_hull")
+[node name="ColPlinthBody" type="StaticBody3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, 0)
+[node name="ColPlinth" type="CollisionShape3D" parent="Portals/Portal4/ColPlinthBody"]
+shape = SubResource("sub_88")
+[node name="PillarL" type="MeshInstance3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.2, 0)
+mesh = SubResource("box_32")
+material_override = SubResource("mat_panel")
+[node name="PillarR" type="MeshInstance3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.2, 0)
+mesh = SubResource("box_32")
+material_override = SubResource("mat_panel")
+[node name="Frame" type="MeshInstance3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.1, 0)
+mesh = SubResource("tor_33")
+material_override = SubResource("mat_hull")
+[node name="FrameGlow" type="MeshInstance3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.1, 0)
+mesh = SubResource("tor_34")
+material_override = SubResource("mat_cyan")
+[node name="Veil" type="MeshInstance3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.1, 0)
+mesh = SubResource("cyl_35")
+material_override = SubResource("mat_portal")
+cast_shadow = 0
+[node name="PortalLight" type="OmniLight3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+light_color = Color(0.9, 0.3, 1, 1)
+light_energy = 30.0
+omni_range = 14.0
+[node name="PortalZone" type="Area3D" parent="Portals/Portal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_mask = 4
+[node name="ZoneCol" type="CollisionShape3D" parent="Portals/Portal4/PortalZone"]
+shape = SubResource("sub_89")
+[node name="ShotCam" type="Camera3D" parent="."]
+transform = Transform3D(0.960501, -0.221735, -0.168143, 0, 0.604228, -0.796812, 0.278277, 0.765338, 0.580361, 55, 26, 42)
+current = false
+fov = 75.0
+[node name="FloatingPlatforms" type="Node3D" parent="."]
+[node name="Platform1" type="Node3D" parent="FloatingPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 7, 14)
+[node name="Deck" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+mesh = SubResource("cyl_36")
+material_override = SubResource("mat_hull")
+[node name="DeckTop" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("cyl_37")
+material_override = SubResource("mat_hex")
+[node name="EdgeRing" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("tor_38")
+material_override = SubResource("mat_cyan")
+[node name="UnderSpire" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+mesh = SubResource("cyl_39")
+material_override = SubResource("mat_hull")
+[node name="UnderGlow" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("pln_40")
+material_override = SubResource("mat_glow_under")
+cast_shadow = 0
+[node name="ColDeckBody" type="StaticBody3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="FloatingPlatforms/Platform1/ColDeckBody"]
+shape = SubResource("sub_95")
+[node name="Mast" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("cyl_41")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("sph_42")
+material_override = SubResource("mat_cyan")
+[node name="LightCone" type="MeshInstance3D" parent="FloatingPlatforms/Platform1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+mesh = SubResource("cyl_43")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Platform2" type="Node3D" parent="FloatingPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 11.5, -15)
+[node name="Deck" type="MeshInstance3D" parent="FloatingPlatforms/Platform2"]
+mesh = SubResource("cyl_44")
+material_override = SubResource("mat_hull")
+[node name="DeckTop" type="MeshInstance3D" parent="FloatingPlatforms/Platform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("cyl_45")
+material_override = SubResource("mat_hex")
+[node name="EdgeRing" type="MeshInstance3D" parent="FloatingPlatforms/Platform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("tor_46")
+material_override = SubResource("mat_mag")
+[node name="UnderSpire" type="MeshInstance3D" parent="FloatingPlatforms/Platform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+mesh = SubResource("cyl_47")
+material_override = SubResource("mat_hull")
+[node name="UnderGlow" type="MeshInstance3D" parent="FloatingPlatforms/Platform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("pln_48")
+material_override = SubResource("mat_glow_under")
+cast_shadow = 0
+[node name="ColDeckBody" type="StaticBody3D" parent="FloatingPlatforms/Platform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="FloatingPlatforms/Platform2/ColDeckBody"]
+shape = SubResource("sub_104")
+[node name="Platform3" type="Node3D" parent="FloatingPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 10.5, 30)
+[node name="Deck" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+mesh = SubResource("cyl_49")
+material_override = SubResource("mat_hull")
+[node name="DeckTop" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("cyl_50")
+material_override = SubResource("mat_hex")
+[node name="EdgeRing" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("tor_51")
+material_override = SubResource("mat_cyan")
+[node name="UnderSpire" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+mesh = SubResource("cyl_52")
+material_override = SubResource("mat_hull")
+[node name="UnderGlow" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("pln_53")
+material_override = SubResource("mat_glow_under")
+cast_shadow = 0
+[node name="ColDeckBody" type="StaticBody3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="FloatingPlatforms/Platform3/ColDeckBody"]
+shape = SubResource("sub_110")
+[node name="Mast" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("cyl_41")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("sph_42")
+material_override = SubResource("mat_cyan")
+[node name="LightCone" type="MeshInstance3D" parent="FloatingPlatforms/Platform3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+mesh = SubResource("cyl_43")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Platform4" type="Node3D" parent="FloatingPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 19.5, -33)
+[node name="Deck" type="MeshInstance3D" parent="FloatingPlatforms/Platform4"]
+mesh = SubResource("cyl_54")
+material_override = SubResource("mat_hull")
+[node name="DeckTop" type="MeshInstance3D" parent="FloatingPlatforms/Platform4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("cyl_55")
+material_override = SubResource("mat_hex")
+[node name="EdgeRing" type="MeshInstance3D" parent="FloatingPlatforms/Platform4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("tor_56")
+material_override = SubResource("mat_mag")
+[node name="UnderSpire" type="MeshInstance3D" parent="FloatingPlatforms/Platform4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+mesh = SubResource("cyl_57")
+material_override = SubResource("mat_hull")
+[node name="UnderGlow" type="MeshInstance3D" parent="FloatingPlatforms/Platform4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("pln_58")
+material_override = SubResource("mat_glow_under")
+cast_shadow = 0
+[node name="ColDeckBody" type="StaticBody3D" parent="FloatingPlatforms/Platform4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="FloatingPlatforms/Platform4/ColDeckBody"]
+shape = SubResource("sub_116")
+[node name="Platform5" type="Node3D" parent="FloatingPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 28, 6)
+spin_speed = 0.0
+bob_amplitude = 0.4
+bob_speed = 0.45
+pulse_min = 0.8
+pulse_max = 1.2
+pulse_speed = 0.9
+script = ExtResource("ext_8")
+[node name="Deck" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+mesh = SubResource("cyl_59")
+material_override = SubResource("mat_hull")
+[node name="DeckTop" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("cyl_60")
+material_override = SubResource("mat_hex")
+[node name="EdgeRing" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("tor_61")
+material_override = SubResource("mat_cyan")
+[node name="UnderSpire" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+mesh = SubResource("cyl_62")
+material_override = SubResource("mat_hull")
+[node name="UnderGlow" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("pln_63")
+material_override = SubResource("mat_glow_under")
+cast_shadow = 0
+[node name="ColDeckBody" type="StaticBody3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="FloatingPlatforms/Platform5/ColDeckBody"]
+shape = SubResource("sub_122")
+[node name="Rail" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("tor_64")
+material_override = SubResource("mat_trim")
+[node name="Mast" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("cyl_41")
+material_override = SubResource("mat_hull")
+[node name="Orb" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("sph_42")
+material_override = SubResource("mat_cyan")
+[node name="LightCone" type="MeshInstance3D" parent="FloatingPlatforms/Platform5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+mesh = SubResource("cyl_43")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Bridges" type="Node3D" parent="."]
+[node name="Bridge1" type="Node3D" parent="Bridges"]
+transform = Transform3D(0.351123, -0.507534, 0.786842, 0, 0.840348, 0.542047, -0.936329, -0.190325, 0.295066, 28.4, 4.225, 10.475)
+[node name="Deck" type="MeshInstance3D" parent="Bridges/Bridge1"]
+mesh = SubResource("box_65")
+material_override = SubResource("mat_hull")
+[node name="ColDeckBody" type="StaticBody3D" parent="Bridges/Bridge1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="Bridges/Bridge1/ColDeckBody"]
+shape = SubResource("sub_125")
+[node name="StripL" type="MeshInstance3D" parent="Bridges/Bridge1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.28, 0)
+mesh = SubResource("box_66")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Bridges/Bridge1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.28, 0)
+mesh = SubResource("box_66")
+material_override = SubResource("mat_cyan")
+[node name="RailL" type="MeshInstance3D" parent="Bridges/Bridge1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.95, 0)
+mesh = SubResource("box_67")
+material_override = SubResource("mat_hull")
+[node name="RailR" type="MeshInstance3D" parent="Bridges/Bridge1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.95, 0)
+mesh = SubResource("box_67")
+material_override = SubResource("mat_hull")
+[node name="Bridge2" type="Node3D" parent="Bridges"]
+transform = Transform3D(0.731608, 0.448562, -0.513363, 0, 0.753035, 0.657981, 0.681726, -0.481384, 0.550926, -20.8, 5.76, 22.3)
+[node name="Deck" type="MeshInstance3D" parent="Bridges/Bridge2"]
+mesh = SubResource("box_68")
+material_override = SubResource("mat_hull")
+[node name="ColDeckBody" type="StaticBody3D" parent="Bridges/Bridge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="ColDeck" type="CollisionShape3D" parent="Bridges/Bridge2/ColDeckBody"]
+shape = SubResource("sub_129")
+[node name="StripL" type="MeshInstance3D" parent="Bridges/Bridge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.28, 0)
+mesh = SubResource("box_69")
+material_override = SubResource("mat_cyan")
+[node name="StripR" type="MeshInstance3D" parent="Bridges/Bridge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.28, 0)
+mesh = SubResource("box_69")
+material_override = SubResource("mat_cyan")
+[node name="RailL" type="MeshInstance3D" parent="Bridges/Bridge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.95, 0)
+mesh = SubResource("box_70")
+material_override = SubResource("mat_hull")
+[node name="RailR" type="MeshInstance3D" parent="Bridges/Bridge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.95, 0)
+mesh = SubResource("box_70")
+material_override = SubResource("mat_hull")
+[node name="LightPylons" type="Node3D" parent="."]
+[node name="Pylon1" type="Node3D" parent="LightPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.186533, 0.7, 10.5)
+[node name="PBase" type="MeshInstance3D" parent="LightPylons/Pylon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("cyl_71")
+material_override = SubResource("mat_hull")
+[node name="PMast" type="MeshInstance3D" parent="LightPylons/Pylon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+mesh = SubResource("cyl_72")
+material_override = SubResource("mat_panel")
+[node name="POrb" type="MeshInstance3D" parent="LightPylons/Pylon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+mesh = SubResource("sph_73")
+material_override = SubResource("mat_cyan")
+[node name="PCone" type="MeshInstance3D" parent="LightPylons/Pylon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.8, 0)
+mesh = SubResource("cyl_74")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Pylon2" type="Node3D" parent="LightPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.7, -18.186533)
+[node name="PBase" type="MeshInstance3D" parent="LightPylons/Pylon2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("cyl_71")
+material_override = SubResource("mat_hull")
+[node name="PMast" type="MeshInstance3D" parent="LightPylons/Pylon2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+mesh = SubResource("cyl_72")
+material_override = SubResource("mat_panel")
+[node name="POrb" type="MeshInstance3D" parent="LightPylons/Pylon2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+mesh = SubResource("sph_73")
+material_override = SubResource("mat_cyan")
+[node name="PCone" type="MeshInstance3D" parent="LightPylons/Pylon2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.8, 0)
+mesh = SubResource("cyl_74")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Pylon3" type="Node3D" parent="LightPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.186533, 0.7, -10.5)
+[node name="PBase" type="MeshInstance3D" parent="LightPylons/Pylon3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("cyl_71")
+material_override = SubResource("mat_hull")
+[node name="PMast" type="MeshInstance3D" parent="LightPylons/Pylon3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+mesh = SubResource("cyl_72")
+material_override = SubResource("mat_panel")
+[node name="POrb" type="MeshInstance3D" parent="LightPylons/Pylon3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+mesh = SubResource("sph_73")
+material_override = SubResource("mat_cyan")
+[node name="PCone" type="MeshInstance3D" parent="LightPylons/Pylon3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.8, 0)
+mesh = SubResource("cyl_74")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Pylon4" type="Node3D" parent="LightPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.7, 18.186533)
+[node name="PBase" type="MeshInstance3D" parent="LightPylons/Pylon4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("cyl_71")
+material_override = SubResource("mat_hull")
+[node name="PMast" type="MeshInstance3D" parent="LightPylons/Pylon4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+mesh = SubResource("cyl_72")
+material_override = SubResource("mat_panel")
+[node name="POrb" type="MeshInstance3D" parent="LightPylons/Pylon4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+mesh = SubResource("sph_73")
+material_override = SubResource("mat_cyan")
+[node name="PCone" type="MeshInstance3D" parent="LightPylons/Pylon4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.8, 0)
+mesh = SubResource("cyl_74")
+material_override = SubResource("mat_beam_cyan")
+cast_shadow = 0
+[node name="Particles" type="Node3D" parent="."]
+[node name="DustMotes" type="CPUParticles3D" parent="Particles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+amount = 260
+lifetime = 16.0
+preprocess = 16.0
+emission_shape = 3
+emission_box_extents = Vector3(30, 16, 30)
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 0.04
+initial_velocity_max = 0.22
+gravity = Vector3(0, 0.015, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.6
+mesh = SubResource("sph_75")
+material_override = SubResource("mat_p_cyan")
+cast_shadow = 0
+[node name="Embers" type="CPUParticles3D" parent="Particles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+amount = 130
+lifetime = 20.0
+preprocess = 20.0
+emission_shape = 3
+emission_box_extents = Vector3(62, 26, 62)
+direction = Vector3(0, 1, 0)
+spread = 89.0
+initial_velocity_min = 0.03
+initial_velocity_max = 0.14
+gravity = Vector3(0, 0.01, 0)
+scale_amount_min = 0.7
+scale_amount_max = 2.0
+mesh = SubResource("sph_76")
+material_override = SubResource("mat_p_mag")
+cast_shadow = 0
+[node name="CoreSparks" type="CPUParticles3D" parent="Particles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+amount = 80
+lifetime = 3.5
+preprocess = 3.5
+emission_shape = 6
+emission_ring_radius = 2.6
+emission_ring_height = 0.4
+direction = Vector3(0, 1, 0)
+spread = 12.0
+initial_velocity_min = 1.2
+initial_velocity_max = 3.2
+gravity = Vector3(0, -0.5, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+mesh = SubResource("sph_77")
+material_override = SubResource("mat_p_cyan")
+cast_shadow = 0
