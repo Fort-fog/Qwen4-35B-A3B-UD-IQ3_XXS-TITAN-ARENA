@@ -27,7 +27,7 @@ The model created scenes, geometry, materials, textures, lighting, sounds and ga
 | Project renderer | GL Compatibility |
 | Tools | Bash, Vision, Google Chrome, Chrome DevTools MCP, Git |
 
-The model worked in a separate isolated environment with native context-window rotation without compaction, action logging and interactive operator steering. A separate graphical display was also used during development. The published game does not require the model, Strata, the browser or the AI harness to run.
+A separate graphical display was also used during development. The published game does not require the model, Strata, the browser or the AI harness to run.
 
 ## Recorded results — December 13, 2026
 
