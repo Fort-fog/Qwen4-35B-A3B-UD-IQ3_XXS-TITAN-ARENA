@@ -75,12 +75,6 @@ No external plugins or libraries are specified for running the game. The Godot e
 | Right mouse button | Beam weapon |
 | Esc | Menu/pause, exit from main menu |
 
-## Publication notes
-
-This is an experiment, not a commercial game or a claim that every game mechanic is bug-free. The operator accepted the harness experiment; the final revision has not been independently replayed after its last fix. The model's diagnostic and test functions remain in the code.
-
-This is a snapshot of the game directory from local commit `3a3a340da6355de77bfe977ea29475ac760e882d`. Publication preparation excluded only the standalone debug scene `scenes/debug_cam.tscn` and generated `live_dump.txt`, and added documentation and `.gitignore`. Game scripts, runtime scenes and assets remain unchanged. Local development history, private logs and system settings are not included. The original workspace's asset generators are outside this snapshot; the development journal records procedural creation of textures and sounds during the experiment.
-
-No separate project license has been selected. Publicly visible source does not itself grant a license to use or redistribute it.
+This is an experimental game.
 
 We were just testing a harness and a local model, and ended up with this game. :)
