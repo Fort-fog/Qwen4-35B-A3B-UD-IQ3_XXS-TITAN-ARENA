@@ -2,6 +2,8 @@
 
 [Русская версия](README.md)
 
+![TITAN ARENA — main menu](screenshots/titan-arena.webp)
+
 We were testing our own AI harness and a local language model on a home computer. The result was an experimental 3D arena shooter inspired by classic Quake and Unreal Tournament gameplay.
 
 The first English-language task was to create a futuristic 3D arena in Godot, without combat mechanics. The second asked the model to turn that scene into a playable single-player shooter. Further development took place through short interactive messages in Russian. The human operator played the game, tested it and reported issues; the local model made the technical and artistic decisions.
